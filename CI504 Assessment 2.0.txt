@@ -1,0 +1,132 @@
+CREATE TABLE tAccommodation (
+	accomID 	INT PRIMARY KEY AUTO_INCREMENT,
+	building 	ENUM('SHOREWAY', 'HILLVIEW', 'BUTTERFLY') NOT NULL DEFAULT 'SHOREWAY', 
+	floor		INT NOT NULL,
+	flatNo		INT NOT NULL,
+  	roomNo 		TINYINT NOT NULL,
+  	accomType 	ENUM('SHARE ACCOMMODATION : EN-SUITE', 'SHARE ACCOMMODATION : SHARE BATHROOM', 'SELF-CONTAINED FLAT') NOT NULL DEFAULT 'SHARE ACCOMMODATION : SHARE BATHROOM',
+  	rentPCM 	DECIMAL(10,2) NOT NULL
+);
+
+--------------------------------------------------------------------------------------------
+
+CREATE TABLE tMember (
+  	memberID 	INT PRIMARY KEY AUTO_INCREMENT,
+  	memberFName 	VARCHAR(255) NOT NULL,
+  	memberSName 	VARCHAR(255) NOT NULL,
+	memberBDay	DATE NOT NULL,
+  	memberTel 	VARCHAR(16) NOT NULL,
+	memberType 	ENUM('FULL', 'APPLICANT', 'LEFT') NOT NULL DEFAULT 'APPLICANT',
+	memberEmail 	VARCHAR(255) NOT NULL
+);
+
+ALTER TABLE tMember
+ADD CONSTRAINT CHECK_memberTel_tMember CHECK (memberTel LIKE '+44%');
+
+ALTER TABLE tMember 
+ADD CONSTRAINT CHECK_memberEmail_tMember CHECK (memberEmail LIKE '%@%');
+
+// Assuming all members have a UK phone number
+
+--------------------------------------------------------------------------------------------
+
+CREATE TABLE tTenancy (
+  	tenancyID 	INT PRIMARY KEY AUTO_INCREMENT,
+  	memberID 	INT NOT NULL,
+  	accomID		INT NOT NULL,
+	startDate	DATE NOT NULL,
+	endDate		DATE NOT NULL
+) ;
+
+ALTER TABLE tTenancy 
+ADD CONSTRAINT FK_memberID_tTenancy FOREIGN KEY (memberID) REFERENCES tMember (memberID);
+
+ALTER TABLE tTenancy 
+ADD CONSTRAINT FK_accomID_tTenancy FOREIGN KEY (accomID) REFERENCES tAccommodation (accomID);
+
+--------------------------------------------------------------------------------------------
+
+CREATE TABLE tPayment (
+	paymentID 		INT PRIMARY KEY AUTO_INCREMENT,
+	tenancyID		INT NOT NULL,
+	paymentDate		DATE NOT NULL,
+	paymentType		ENUM('CARD', 'CASH', 'TRANSFER') NOT NULL DEFAULT 'CARD',
+	paymentRefNo		VARCHAR(13) NOT NULL,
+	paymentAmount		DECIMAL(10,2) NOT NULL,
+	periodPayingFor		VARCHAR(11) NOT NULL,
+	receiverBankName	VARCHAR(255),
+	receiverAccNo		BIGINT,
+	transactionCode		ENUM('FPI / FP', 'BACS', 'CHAPS', 'INT', 'TRF / XFER', 'SO') DEFAULT 'FPI / FP',
+	cardLast4Digits		CHAR(4),
+	cardBrand		ENUM('VISA', 'MASTERCARD', 'AMERICAN EXPRESS') DEFAULT 'VISA',
+	cardType		ENUM('CREDIT', 'DEBIT', 'PREPAID') DEFAULT 'CREDIT'
+);
+
+ALTER TABLE tPayment
+ADD CONSTRAINT FK_tenancyID_tPayment FOREIGN KEY (tenancyID) REFERENCES tTenancy (tenancyID);
+
+ALTER TABLE tPayment
+ADD CONSTRAINT CHECK_paymentType_tPayment CHECK (
+	(
+	paymentType = 'CARD'
+	AND receiverBankName IS NULL
+	AND receiverAccNo IS NULL	
+	AND transactionCode IS NULL
+	AND cardLast4Digits IS NOT NULL
+	AND cardBrand IS NOT NULL
+	AND cardType IS NOT NULL
+	)
+OR
+	(
+	paymentType = 'CASH'
+	AND receiverBankName IS NULL
+	AND receiverAccNo IS NULL
+	AND transactionCode IS NULL
+	AND cardLast4Digits IS NULL
+	AND cardBrand IS NULL
+	AND cardType IS NULL
+	)
+OR
+	(
+	paymentType = 'TRANSFER'
+	AND receiverBankName IS NOT NULL
+	AND receiverAccNo IS NOT NULL
+	AND transactionCode IS NOT NULL
+	AND cardLast4Digits IS NULL	
+	AND cardBrand IS NULL
+	AND cardType IS NULL
+	)
+);
+
+--------------------------------------------------------------------------------------------
+
+CREATE TABLE tWork (
+	workCode	ENUM('GARD', 'CLEA', 'FINA', 'MAIN', 'PAST') PRIMARY KEY DEFAULT 'GARD',
+	workName	ENUM('GARDENING', 'CLEANING', 'FINANCE', 'MAINTENANCE', 'PASTORAL CARE') NOT NULL  DEFAULT 'GARDENING'
+);
+
+--------------------------------------------------------------------------------------------
+
+CREATE TABLE tWorkRecord (
+	workRecordID	INT PRIMARY KEY AUTO_INCREMENT,
+	memberID 	INT NOT NULL,
+	workDate	DATE NOT NULL,
+	workCode	ENUM('GARD', 'CLEA', 'FINA', 'MAIN', 'PAST') NOT NULL  DEFAULT 'GARD',
+	workHours	INT NOT NULL,
+	workDesc	VARCHAR(255) NOT NULL
+);
+
+ALTER TABLE tWorkRecord
+ADD CONSTRAINT FK_memberID_tWorkRecord FOREIGN KEY (memberID) REFERENCES tMember (memberID);
+
+ALTER TABLE tWorkRecord
+ADD CONSTRAINT FK_workCodeID_tWorkRecord FOREIGN KEY (workCode) REFERENCES tWork (workCode);
+
+ALTER TABLE tWorkRecord
+ADD CONSTRAINT CHECK_workHours_tWorkRecord CHECK (workHours <= 24);
+
+
+
+
+
+

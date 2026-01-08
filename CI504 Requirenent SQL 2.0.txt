@@ -1,0 +1,133 @@
+1
+SELECT tTenancy.tenancyID, tAccommodation.accomID, tAccommodation.building, tAccommodation.floor, tAccommodation.flatNo, tAccommodation.roomNo, tAccommodation.accomType, tAccommodation.rentPCM, tTenancy.startDate, tTenancy.endDate, tMember.memberID, tMember.memberFName, tMember.memberSName, tMember.memberEmail, CURRENT_DATE() AS TodayDate, tAccommodation.rentPCM AS MonthlyRentDue FROM tTenancy
+INNER JOIN tMember ON tTenancy.memberID = tMember.memberID
+INNER JOIN tAccommodation ON tTenancy.accomID = tAccommodation.accomID;
+
+2
+SELECT * FROM tMember;
+
+SELECT * FROM tAccommodation;
+
+SELECT * FROM tTenancy;
+
+3
+SELECT * FROM tMember 
+WHERE memberType = "APPLICANT" || memberType = "LEFT"; 
+
+4
+SELECT tMember.memberID, tMember.memberFName, tMember.memberSName, tMember.memberType, tTenancy.tenancyID, tAccommodation.accomID, tTenancy.startDate, tTenancy.endDate, tAccommodation.building, tAccommodation.floor, tAccommodation.flatNo, tAccommodation.roomNo, tAccommodation.accomType, tAccommodation.rentPCM FROM tMember
+INNER JOIN tTenancy ON tMember.memberID = tTenancy.memberID
+INNER JOIN tAccommodation ON tTenancy.accomID = tAccommodation.accomID;
+
+SELECT tAccommodation.accomID,tAccommodation.building, tAccommodation.floor, tAccommodation.flatNo, tAccommodation.roomNo, tAccommodation.accomType, tAccommodation.rentPCM, tTenancy.tenancyID, tTenancy.startDate, tTenancy.endDate FROM tAccommodation
+INNER JOIN tTenancy ON tAccommodation.accomID = tTenancy.accomID
+WHERE tAccommodation.accomID = 1018;
+
+5
+SELECT tTenancy.tenancyID, tTenancy.startDate, tTenancy.endDate, tAccommodation.accomID, tAccommodation.building, tAccommodation.floor, tAccommodation.flatNo, tAccommodation.roomNo, tAccommodation.accomType, tAccommodation.rentPCM, tMember.memberID, tMember.memberFName, tMember.memberSName, tMember.memberTel, tMember.memberEmail, tPayment.paymentID, tPayment.paymentDate, tPayment.paymentType, tPayment.paymentRefNo, tPayment.paymentAmount, tPayment.receiverBankName, tPayment.receiverAccNo, tPayment.transactionCode, tPayment.cardLast4Digits, tPayment.cardBrand, tPayment.cardType FROM tTenancy 
+INNER JOIN tMember ON tTenancy.memberID = tMember.memberID 
+INNER JOIN tAccommodation ON tTenancy.accomID = tAccommodation.accomID 
+INNER JOIN tPayment ON tTenancy.tenancyID = tPayment.tenancyID 
+ORDER BY tPayment.paymentDate DESC; 
+
+INSERT INTO tPayment (paymentID, tenancyID, paymentDate, paymentType, paymentRefNo, paymentAmount, periodPayingFor, receiverBankName, receiverAccNo, transactionCode, cardLast4Digits, cardBrand, cardType)
+VALUES
+      (1600047, 20009, '2026-05-01', 'CASH', 'M0010P160001', 825, 'OCT25-JAN26', NULL, NULL, NULL, NULL, NULL, NULL);
+
+6
+SELECT tMember.memberID, tMember.memberFName, tMember.memberSName, tMember.memberTel, tMember.memberEmail, tMember.memberType,tWorkRecord.workRecordID, tWorkRecord.workDate, tWorkRecord.workCode, tWorkRecord.workHours FROM tWorkRecord
+INNER JOIN tMember ON tWorkRecord.memberId = tMember.memberID
+INNER JOIN tWork ON tWorkRecord.workCode = tWork.workCode;
+
+SELECT memberID, SUM(workHours) FROM tWorkRecord
+GROUP BY memberID;
+
+CREATE VIEW totalWorkHoursPerMemberView AS
+SELECT tMember.memberID, SUM(tWorkRecord.workHours) AS totalWorkHours
+FROM tMember
+INNER JOIN tWorkRecord ON tMember.memberID = tWorkRecord.memberID
+GROUP BY tMember.memberID;
+
+CREATE VIEW totalWorkHoursPerWorkTypeView AS
+SELECT tWork.workCode, SUM(tWorkRecord.workHours) AS totalWorkHours
+FROM tWork
+INNER JOIN tWorkRecord ON tWork.workCode = tWorkRecord.workCode
+GROUP BY tWork.workCode;
+
+CREATE VIEW totalWorkHoursPercentagePerApplicantView AS
+SELECT tMember.memberID, ((SUM(tWorkRecord.workHours) / 30) * 100) AS percentageOfRequiredWorkHoursDone
+FROM tMember
+INNER JOIN tWorkRecord ON tMember.memberID = tWorkRecord.memberID
+WHERE tMember.memberType = 'APPLICANT'
+GROUP BY tMember.memberID;
+
+CREATE VIEW totalWorkHoursIn2025 AS
+SELECT SUM(tWorkRecord.workHours) AS workHoursDoneIn2025
+FROM tWorkRecord
+WHERE tWorkRecord.workDate LIKE '2025%';
+
+CREATE VIEW totalWorkHoursInDec2025 AS
+SELECT SUM(tWorkRecord.workHours) AS workHoursDoneInDec2025
+FROM tWorkRecord
+WHERE tWorkRecord.workDate LIKE '2025-12%';
+
+CREATE VIEW totalWorkHoursPercentagePerFullView AS
+SELECT tMember.memberID, ((SUM(tWorkRecord.workHours) / 4) * 100) AS percentageOfRequiredWorkHoursDone
+FROM tMember
+INNER JOIN tWorkRecord ON tMember.memberID = tWorkRecord.memberID
+WHERE tMember.memberType = 'FULL'
+AND tWorkRecord.workDate LIKE '2025-12%'
+GROUP BY tMember.memberID;
+
+7
+SELECT tTenancy.tenancyID, tTenancy.startDate, tTenancy.endDate, tAccommodation.accomID, tAccommodation.accomType, tAccommodation.rentPCM, tMember.memberID, tMember.memberFName, tMember.memberSName, tMember.memberTel, tMember.memberEmail, tPayment.paymentID, tPayment.paymentDate, tPayment.paymentType, tPayment.paymentRefNo, tPayment.paymentAmount, tPayment.receiverBankName, tPayment.receiverAccNo, tPayment.transactionCode, tPayment.cardLast4Digits, tPayment.cardBrand, tPayment.cardType FROM tTenancy
+INNER JOIN tAccommodation ON tTenancy.accomID = tAccommodation.accomID
+INNER JOIN tMember ON tTenancy.memberID = tMember.memberID
+INNER JOIN tPayment ON tTenancy.tenancyID = tPayment.tenancyID;
+
+SELECT tTenancy.tenancyID, tTenancy.startDate, tTenancy.endDate, tMember.memberID, tMember.memberFName, tMember.memberSName, tMember.memberTel, tMember.memberEmail, tAccommodation.accomID, tAccommodation.building, tAccommodation.floor, tAccommodation.flatNo, tAccommodation.roomNo, tAccommodation.accomType, tAccommodation.rentPCM, SUM(tPayment.paymentAmount) AS totalRentPaid, (12 * tAccommodation.rentPCM) AS expectedRent, (SUM(tPayment.paymentAmount) - (12 * tAccommodation.rentPCM)) AS rentArrear FROM tTenancy
+INNER JOIN tPayment ON tTenancy.tenancyID = tPayment.tenancyID
+INNER JOIN tAccommodation ON tTenancy.accomID = tAccommodation.accomID
+INNER JOIN tMember ON tTenancy.memberID = tMember.memberID
+GROUP BY tTenancy.tenancyID;
+
+
+8
+9
+SELECT currentTenancy.accomID, SUM(GREATEST(DATEDIFF(currentTenancy.startDate, previousTenancy.endDate) - 1, 0)) AS noOfDaysAsEmpty FROM tTenancy previousTenancy
+JOIN tTenancy currentTenancy ON previousTenancy.accomID = currentTenancy.accomID
+AND previousTenancy.endDate = (
+    SELECT MAX(previousTenancy.endDate) FROM tTenancy
+    WHERE previousTenancy.accomID = currentTenancy.accomID
+    AND previousTenancy.endDate < currentTenancy.startDate
+    )
+GROUP BY currentTenancy.accomID;
+
+10
+DELIMITER //
+	CREATE TRIGGER trCheckWorkBeforeTenancy
+	AFTER INSERT ON tMember
+	FOR EACH ROW
+	BEGIN
+		DECLARE totalWorkHours INT;
+        
+        SELECT SUM(tWorkRecord.workHours) INTO totalWorkHours FROM tWorkRecord
+        WHERE tMember.memberID = tWorkRecord.memberID;
+        
+        IF totalWorkHours >= 30 AND (SELECT tMember.memberType FROM tMember WHERE tMember.memberID = tWorkRecord.memberID) = 'APPLICANT' THEN
+        	UPDATE tMember
+            SET tMember.memberType = 'FULL'
+            WHERE tMember.memberID = tWorkRecord.memberID;
+        END IF;
+	END //
+DELIMITER ;
+
+UPDATE tMember
+SET tMember.memberType = 'FULL'
+WHERE tMember.memberType = 'APPLICANT'
+AND (
+    SELECT SUM(tWorkRecord.workHours) FROM tWorkRecord
+    WHERE tWorkRecord.memberID = tMember.memberID
+    ) >= 30;
+
+11

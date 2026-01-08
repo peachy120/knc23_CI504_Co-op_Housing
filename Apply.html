@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>CHALKDOWN HOUSING CO_OP</title>
+    <link href="CSS/style.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="CSS/normalize.css" rel="stylesheet">
+    <link href="http://fonts.googleapis.com/css?family=Strait" rel="stylesheet">
+</head>
+    
+<body> 
+    <a id="top"></a> 
+    <div id="wrapper">
+        <header class="banner">
+            <h1>CHALKDOWN HOUSING CO-OP</h1>
+            <h3>Apply to become a member</h3>
+        </header>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li>Apply</li>
+                <li><a href="workRecord.html">Work Record</a></li>
+                <li><a href="Tenancy.html">Tenancy</a></li>
+                <li><a href="Payment.html">Payment</a></li>
+                <li><a href="AssRequire.html">Assessment Requirement</a></li>
+            </ul>
+        </nav>    
+
+        <nav>
+            <h3>Questions</h3>
+            <ul>
+                <li><a href="#yourDetails">Your Details</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div>
+                <form action = "databaseSQLi.php" method="post" target="self">
+                    <fieldset>
+                        <a id="yourDetails"></a><legend>Your Details</legend>
+                        <label for="fname">Firstname: <em>(required)</em></label>
+                        <input id="fname" type="text" name="memberFName" required placeholder="Firstname"><br>
+
+                        <p></p>
+
+                        <label for="lname">Lastname: <em>(required)</em></label>
+                        <input id="lname" type="text" name="memberLName" required placeholder="Lastname"><br>
+                        
+                        <p></p>
+
+                        <label for="dob">Date of Birth: <em>(required)</em></label>
+                        <input id="dob" type="date" name="memberDob" required placeholder="Date of Birth"><br>
+                        
+                        <p></p>
+
+                        <label for="tel">Telephone number: <em>(required)</em></label>
+                        <input id="tel" type="text" name="memberTel" required placeholder="Telephone number, format +44 xxxx xxx xxx"><br>
+                        
+                        <p></p>
+
+                        <label for="email">Email Address: <em>(required)</em></label>
+                        <input id="email" type="text" name="memberEmail" required placeholder="Email Address"><br>
+                        
+                        <p></p>
+
+                        <button type="submit" name="submitMember" value="addMember">Submit Form</button>
+                        <button type="Reset" name="ResetMember" value="ResetMember">Reset Form</button>
+                    </fieldset>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p><a href="#top">Back to Top</a></p>
+            <p><a href="K.Ching1@uni.brighton.ac.uk">Send an email if you have any questions</a></p>
+            <small>&copy; 2025,Kary C.</small>
+        </footer>
+    </div> 
+</body> 
+</html>

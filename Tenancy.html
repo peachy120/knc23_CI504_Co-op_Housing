@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>CHALKDOWN HOUSING CO_OP</title>
+    <link href="CSS/style.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="CSS/normalize.css" rel="stylesheet">
+    <link href="http://fonts.googleapis.com/css?family=Strait" rel="stylesheet">
+</head>
+    
+<body> 
+    <a id="top"></a> 
+    <div id="wrapper">
+        <header class="banner">
+            <h1>CHALKDOWN HOUSING CO-OP</h1>
+            <h3>Apply for a Tenancy</h3>
+        </header>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="Apply.html">Apply</a></li>
+                <li><a href="workRecord.html">Work Record</a></li>
+                <li>Tenancy</li>
+                <li><a href="Payment.html">Payment</a></li>
+                <li><a href="AssRequire.html">Assessment Requirement</a></li>
+            </ul>
+        </nav>    
+
+        <nav>
+            <h3>Questions</h3>
+            <ul>
+                <li><a href="#tenancyDetails">Tenancy Details</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div>
+                <form action = "databaseSQLi.php" method="post" target="self">
+                    <fieldset>
+                        <a id="tenancyDetails"></a><legend>Tenancy Details</legend>
+                        <label for="memberID">Member ID: <em>(required)</em></label>
+                        <input id="memberID" type="int" name="memberID" required placeholder="Member ID"><br>
+                        
+                        <p></p>
+
+                        <label for="accomID">Accommodation ID: <em>(required)</em></label>
+                        <input id="accomID" type="int" name="accomID" required placeholder="Accommodation ID"><br>
+                        
+                        <p></p>
+
+                        <label for="startDate">Start Date: <em>(required)</em></label>
+                        <input id="startDate" type="date" name="startDate" required placeholder="Start Date"><br>
+                        
+                        <p></p>
+
+                        <label for="endDate">End Date: <em>(required)</em></label>
+                        <input id="endDate" type="date" name="endDate" required placeholder="End Date"><br>
+                        
+                        <p></p>
+
+                        <button type="submit" name="submitTenancy" value="addTenancy">Submit Form</button>
+                        <button type="Reset" name="ResetTenancy" value="ResetTenancy">Reset Form</button>
+                    </fieldset>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p><a href="#top">Back to Top</a></p>
+            <p><a href="K.Ching1@uni.brighton.ac.uk">Send an email if you have any questions</a></p>
+            <small>&copy; 2025,Kary C.</small>
+        </footer>
+    </div> 
+</body> 
+</html>

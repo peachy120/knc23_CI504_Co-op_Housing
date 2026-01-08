@@ -1,0 +1,200 @@
+table, th, td {
+  border: 1px solid black;
+   border-collapse: collapse;
+}
+
+/*---------------------------------
+GBasic Sytyles for all screen widths
+---------------------------------*/
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #E0B6E4;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: #47034E;
+	font-size: 100%;/*16px=1em*/
+	line-height: 1.2;
+}
+
+#wrapper
+{
+	max-width: 70em;
+	margin: 0 auto;
+	border-radius: 8px;
+}
+
+h1,h2,h3,h4,h5,h6 {
+	line-height: 1;
+}
+
+h1 { font-size: 2.25em; } /* 36px */
+h2 { font-size: 1.75em; } /* 28px */
+h3 { font-size: 1.375em; } /* 22px */
+h4 { font-size: 1.125em; } /* 18px */
+h5 { font-size: 1em; } /* 16px */
+h6 { font-size: .875em; } /* 14px */
+
+p
+{
+	line-height: 1.5;
+}
+
+small	{
+	font-size: .75em; /* 12px*/
+}
+
+table
+{
+	margin-right: 3em;
+	border-spacing: 0;
+	border-collapse: collapse;
+	background-color: #fff;
+	border: 2px solid #5D0565;
+	max-width: 35em;
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+caption	{
+	font-size: 1.2em;
+	font-weight: bold;
+	margin: 1.2em 0 .5em 0;
+	text-transform: uppercase;
+}
+
+a	{ text-decoration: none; }
+	
+
+footer a:link { color: #9F5EA5; }
+
+/*---------------------------------
+Grid Layout
+---------------------------------*/
+
+.banner {
+  grid-area: banner;
+}
+
+.menu {
+  grid-area: menu;
+}
+
+nav {
+  grid-area: nav;
+}
+
+main {
+	grid-area: main;
+}
+
+footer {
+	grid-area: footer;
+}
+
+#wrapper {
+  	display: grid;
+    grid-gap: 0;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "nav"
+      "main"
+      "footer";
+}
+
+@media (min-width: 50em) {
+  #wrapper {
+    grid-template-columns: 3fr 9fr;
+    grid-template-areas: 
+      "banner  banner"
+      "menu  menu"
+	    "nav  main"
+      "footer  footer";
+  }
+}
+
+.menu ul
+{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu li
+{
+  display: inline-block; /*display in a vertical column*/
+  margin: 0;
+}
+.menu a
+{
+  display: inline-block;
+  padding: .7em 1.25em .7em 1.25em;
+  color: #001639;
+  text-decoration: none;
+  border-bottom: 1px solid #001639;
+}
+
+/*---------------------------------
+Layout Style
+---------------------------------*/
+.banner
+{
+	color: #47034E;
+	background: #7E3285;
+	text-align: center;
+	border-radius: 8px;
+	padding: 1em 0 1em 1.25em;
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu
+{
+	background: #9F5EA5;
+	padding: 0;
+	text-transform: uppercase;
+	text-align: center;
+	font-weight: bold;
+	border-radius: 8px;
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav h3 {
+	margin-left: .6em;
+}
+
+main
+{
+	padding: 2rem;
+    margin: 0 1em 0 1em;
+    background-color: white;
+    border-radius: 8px;
+	width: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	
+}
+
+footer
+{
+	color: #47034E;
+	background: #E0B6E4;
+	padding: 1em 1.25em 1em 1.25em;
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+}
+
+/*---------------------------------
+Menu Navigation - vertical layout for smaller screens
+---------------------------------*/
+
+/*---------------------------------
+Wider screens
+---------------------------------*/
+
+
+/*---------------------------------
+Mobile screens
+---------------------------------*/
+
+
+/*---------------------------------
+
+---------------------------------*/
